@@ -1,0 +1,686 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		00945A04BF3AD280CA89FB16 /* SetupGuide.swift in Sources */ = {isa = PBXBuildFile; fileRef = D52FA9125529C08BD967A130 /* SetupGuide.swift */; };
+		00A21BC20BCF4F57890FB9CB /* FirmwareInstall.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF3301501F5A6EB817D33646 /* FirmwareInstall.swift */; };
+		15E95B6EADC94A45BC00CEF8 /* RecordingSpectrum.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5C6A36416B995817E962EDC /* RecordingSpectrum.swift */; };
+		182AB7EE0570AC7EF576CC3B /* Support.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1CC9111E0AB9AAE559E5F122 /* Support.swift */; };
+		19833C9D3680CA5DDED80FFE /* DemoPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0185D3FC51F9F493087BF5BE /* DemoPlayer.swift */; };
+		1A2AA523824934FFCA3BBED6 /* RealtimeAnalyzer.swift in Sources */ = {isa = PBXBuildFile; fileRef = C39B79D417F9FBC67722A508 /* RealtimeAnalyzer.swift */; };
+		1F40C42D75FB836641F4A172 /* MonitorSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AD30733CF59AAAEC0A75DA1 /* MonitorSettings.swift */; };
+		202C8A6B1C69E64E0ECF8349 /* LabAnalysis.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0CB4390247BA675FC790009 /* LabAnalysis.swift */; };
+		355903CF0BEA09B774C8372C /* MonitorLink.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9E15A07F8176E7EBC86AB20 /* MonitorLink.swift */; };
+		3797B165B9266F6E65002226 /* FirmwareNotices.txt in Resources */ = {isa = PBXBuildFile; fileRef = B9AB490B2519D2A96566D6DE /* FirmwareNotices.txt */; };
+		44E4F00E9FECD390832BBBC7 /* LinkWarning.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE72C39FA973CC6310EA883B /* LinkWarning.swift */; };
+		4813947B58F8B56188B67208 /* LabExport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63FB4338F46F76FBB4AB4CE7 /* LabExport.swift */; };
+		503ABD0E5CEF164B23F26609 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B495BEAA12B874ED671596CC /* Assets.xcassets */; };
+		53C337E6C508F5018B3EAD3E /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 18AFC1EB70E4F68AECB37B4E /* PrivacyInfo.xcprivacy */; };
+		67DED49F6DD5836B76793A5D /* ConnectionUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E09A98FAD84B060710672731 /* ConnectionUITests.swift */; };
+		68395CD4C825D4907FDBDD2F /* SensorScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98350B00FA1EEB98042EEEF2 /* SensorScreen.swift */; };
+		68ECF729329FC4EBF9EF73A6 /* RecordingUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D98D0CA82262234EFDFF5D9 /* RecordingUITests.swift */; };
+		6B91080152C02BB9768E6FE9 /* TrendRaster.swift in Sources */ = {isa = PBXBuildFile; fileRef = CCB925E39DAC95F4044B9029 /* TrendRaster.swift */; };
+		758B4EB93D4B55B0DDFCE73D /* AnalyzerInstrument.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75C154ED2AF5690BDC7D0CB2 /* AnalyzerInstrument.swift */; };
+		7659711D84BCE20C1B9D3874 /* LabViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 66E055E1D0947C515A599E19 /* LabViews.swift */; };
+		8C7DD7CD49490CCD59064101 /* WorkspaceUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F466B3CA2FB778332AC84DC9 /* WorkspaceUITests.swift */; };
+		8D472FAC79C55120E4696885 /* BufferedTrend.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85EA393B04E214C7036FB09C /* BufferedTrend.swift */; };
+		996AD9C4A9423C3EA684CCAD /* LabFiles.swift in Sources */ = {isa = PBXBuildFile; fileRef = 329A0970FA2048B08C095FBB /* LabFiles.swift */; };
+		9B7D8096892835F15E8EEF80 /* SpectrumSurface.swift in Sources */ = {isa = PBXBuildFile; fileRef = 763A94C75F582F86603A7DF2 /* SpectrumSurface.swift */; };
+		A569A822D842DDD550896B16 /* DemoFrames.json in Resources */ = {isa = PBXBuildFile; fileRef = D499A73ACFB8255B578B33D4 /* DemoFrames.json */; };
+		A87AC2AA2D59B1BA2ABC9DEC /* LabCompare.swift in Sources */ = {isa = PBXBuildFile; fileRef = B67B731EE8BFB331C976073A /* LabCompare.swift */; };
+		AC203A68928C5F3EE722FA64 /* AcquisitionMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB21974047FB0AED7F894127 /* AcquisitionMonitor.swift */; };
+		B1DD95D2924C1CEBB91D327A /* Measurement.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C44448C3192389EA93A4B71 /* Measurement.swift */; };
+		B28F2DBADACD8EFEC63447EF /* SensorCredentialTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 832378A0C92D8210EDF7B6CD /* SensorCredentialTests.swift */; };
+		B893B5DEAD7B35C3BA15215F /* BoardGuide.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0789FD5AC1C71F5942C24826 /* BoardGuide.swift */; };
+		C8F2C9004CBB6E5499E351BB /* MechMoteApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9BE16230F9840925910E38A6 /* MechMoteApp.swift */; };
+		CC4AD807F5FEEF41EE8A6D91 /* AnalyzerReceiver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C8A8D41B7CC2B4E659DE24F /* AnalyzerReceiver.swift */; };
+		CD6575AA581263F7AAD04E4A /* SpectrumShaders.metal in Sources */ = {isa = PBXBuildFile; fileRef = 52951E76934180CA6A41EFCE /* SpectrumShaders.metal */; };
+		E9C3668C7CB8FE24D185AADC /* SensorSecurity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 963FF5EEFCAD23E379F41CE8 /* SensorSecurity.swift */; };
+		EBBE6B0F70799CC0A1DCEC5E /* LabPlayback.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3101D8084D11F248CA759B36 /* LabPlayback.swift */; };
+		ED16AFBB2764DD4CA4D1156C /* SensorConnectionOptions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 978B33945E9ABD243AE9C837 /* SensorConnectionOptions.swift */; };
+		F06C6F34ED6DAB6BFC2A55E8 /* LabStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4AB35AB361F3EA821F535F99 /* LabStore.swift */; };
+		FC9A89A5CD93DFFB51C5783D /* LibraryUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 99C885327531C4AC28144B31 /* LibraryUITests.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		5260A0728718013E9F889F85 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 80C06F76F6871221A5FA403A /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 508E68FCEC6B21B2041FB530;
+			remoteInfo = MechMote;
+		};
+		D2CB83618CA5C4195D6F5620 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 80C06F76F6871221A5FA403A /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 508E68FCEC6B21B2041FB530;
+			remoteInfo = MechMote;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		0185D3FC51F9F493087BF5BE /* DemoPlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DemoPlayer.swift; sourceTree = "<group>"; };
+		0789FD5AC1C71F5942C24826 /* BoardGuide.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BoardGuide.swift; sourceTree = "<group>"; };
+		0D0F95BDE74FDC41A51D5CF2 /* MechMoteSecurityTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = MechMoteSecurityTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		18535EFD70FD16C94F411DC3 /* MechMoteUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = MechMoteUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		18AFC1EB70E4F68AECB37B4E /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		1CC9111E0AB9AAE559E5F122 /* Support.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Support.swift; sourceTree = "<group>"; };
+		2AD30733CF59AAAEC0A75DA1 /* MonitorSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MonitorSettings.swift; sourceTree = "<group>"; };
+		3101D8084D11F248CA759B36 /* LabPlayback.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LabPlayback.swift; sourceTree = "<group>"; };
+		329A0970FA2048B08C095FBB /* LabFiles.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LabFiles.swift; sourceTree = "<group>"; };
+		4AB35AB361F3EA821F535F99 /* LabStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LabStore.swift; sourceTree = "<group>"; };
+		52951E76934180CA6A41EFCE /* SpectrumShaders.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; path = SpectrumShaders.metal; sourceTree = "<group>"; };
+		63FB4338F46F76FBB4AB4CE7 /* LabExport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LabExport.swift; sourceTree = "<group>"; };
+		66E055E1D0947C515A599E19 /* LabViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LabViews.swift; sourceTree = "<group>"; };
+		6C8A8D41B7CC2B4E659DE24F /* AnalyzerReceiver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnalyzerReceiver.swift; sourceTree = "<group>"; };
+		6D98D0CA82262234EFDFF5D9 /* RecordingUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecordingUITests.swift; sourceTree = "<group>"; };
+		75C154ED2AF5690BDC7D0CB2 /* AnalyzerInstrument.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnalyzerInstrument.swift; sourceTree = "<group>"; };
+		763A94C75F582F86603A7DF2 /* SpectrumSurface.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpectrumSurface.swift; sourceTree = "<group>"; };
+		832378A0C92D8210EDF7B6CD /* SensorCredentialTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SensorCredentialTests.swift; sourceTree = "<group>"; };
+		85EA393B04E214C7036FB09C /* BufferedTrend.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BufferedTrend.swift; sourceTree = "<group>"; };
+		963FF5EEFCAD23E379F41CE8 /* SensorSecurity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SensorSecurity.swift; sourceTree = "<group>"; };
+		978B33945E9ABD243AE9C837 /* SensorConnectionOptions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SensorConnectionOptions.swift; sourceTree = "<group>"; };
+		98350B00FA1EEB98042EEEF2 /* SensorScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SensorScreen.swift; sourceTree = "<group>"; };
+		996A672D26559A72AEC2AD24 /* MechMote.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = MechMote.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		99C885327531C4AC28144B31 /* LibraryUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryUITests.swift; sourceTree = "<group>"; };
+		9BE16230F9840925910E38A6 /* MechMoteApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MechMoteApp.swift; sourceTree = "<group>"; };
+		9C44448C3192389EA93A4B71 /* Measurement.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Measurement.swift; sourceTree = "<group>"; };
+		AE72C39FA973CC6310EA883B /* LinkWarning.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LinkWarning.swift; sourceTree = "<group>"; };
+		B0CB4390247BA675FC790009 /* LabAnalysis.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LabAnalysis.swift; sourceTree = "<group>"; };
+		B495BEAA12B874ED671596CC /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		B67B731EE8BFB331C976073A /* LabCompare.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LabCompare.swift; sourceTree = "<group>"; };
+		B9AB490B2519D2A96566D6DE /* FirmwareNotices.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = FirmwareNotices.txt; sourceTree = "<group>"; };
+		C39B79D417F9FBC67722A508 /* RealtimeAnalyzer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RealtimeAnalyzer.swift; sourceTree = "<group>"; };
+		CCB925E39DAC95F4044B9029 /* TrendRaster.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrendRaster.swift; sourceTree = "<group>"; };
+		CF3301501F5A6EB817D33646 /* FirmwareInstall.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FirmwareInstall.swift; sourceTree = "<group>"; };
+		D499A73ACFB8255B578B33D4 /* DemoFrames.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = DemoFrames.json; sourceTree = "<group>"; };
+		D52FA9125529C08BD967A130 /* SetupGuide.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetupGuide.swift; sourceTree = "<group>"; };
+		E09A98FAD84B060710672731 /* ConnectionUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConnectionUITests.swift; sourceTree = "<group>"; };
+		F2D6AB5B051A24324FDB87A4 /* Signing.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Signing.xcconfig; sourceTree = "<group>"; };
+		F466B3CA2FB778332AC84DC9 /* WorkspaceUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkspaceUITests.swift; sourceTree = "<group>"; };
+		F5C6A36416B995817E962EDC /* RecordingSpectrum.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecordingSpectrum.swift; sourceTree = "<group>"; };
+		F9E15A07F8176E7EBC86AB20 /* MonitorLink.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MonitorLink.swift; sourceTree = "<group>"; };
+		FB21974047FB0AED7F894127 /* AcquisitionMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AcquisitionMonitor.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		0E81701EC314F14017C83919 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				D499A73ACFB8255B578B33D4 /* DemoFrames.json */,
+				B9AB490B2519D2A96566D6DE /* FirmwareNotices.txt */,
+				18AFC1EB70E4F68AECB37B4E /* PrivacyInfo.xcprivacy */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		32865BF56EBA537AD457499A /* UI */ = {
+			isa = PBXGroup;
+			children = (
+				E09A98FAD84B060710672731 /* ConnectionUITests.swift */,
+				99C885327531C4AC28144B31 /* LibraryUITests.swift */,
+				6D98D0CA82262234EFDFF5D9 /* RecordingUITests.swift */,
+				1CC9111E0AB9AAE559E5F122 /* Support.swift */,
+				F466B3CA2FB778332AC84DC9 /* WorkspaceUITests.swift */,
+			);
+			name = UI;
+			path = tests/UI;
+			sourceTree = "<group>";
+		};
+		6185555195BE3309A924E8F2 /* ios */ = {
+			isa = PBXGroup;
+			children = (
+				F2D6AB5B051A24324FDB87A4 /* Signing.xcconfig */,
+			);
+			name = ios;
+			path = .;
+			sourceTree = "<group>";
+		};
+		7D9940FDA8A04EF560F3E701 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				996A672D26559A72AEC2AD24 /* MechMote.app */,
+				0D0F95BDE74FDC41A51D5CF2 /* MechMoteSecurityTests.xctest */,
+				18535EFD70FD16C94F411DC3 /* MechMoteUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		BCE14C707D3028DCC91A1A5B = {
+			isa = PBXGroup;
+			children = (
+				6185555195BE3309A924E8F2 /* ios */,
+				D9C10CBFB9EB8F9433ADB8C3 /* MechMote */,
+				BDA1033D6959E478021E3365 /* Security */,
+				32865BF56EBA537AD457499A /* UI */,
+				7D9940FDA8A04EF560F3E701 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		BDA1033D6959E478021E3365 /* Security */ = {
+			isa = PBXGroup;
+			children = (
+				832378A0C92D8210EDF7B6CD /* SensorCredentialTests.swift */,
+			);
+			name = Security;
+			path = tests/Security;
+			sourceTree = "<group>";
+		};
+		D9C10CBFB9EB8F9433ADB8C3 /* MechMote */ = {
+			isa = PBXGroup;
+			children = (
+				FB21974047FB0AED7F894127 /* AcquisitionMonitor.swift */,
+				75C154ED2AF5690BDC7D0CB2 /* AnalyzerInstrument.swift */,
+				6C8A8D41B7CC2B4E659DE24F /* AnalyzerReceiver.swift */,
+				B495BEAA12B874ED671596CC /* Assets.xcassets */,
+				0789FD5AC1C71F5942C24826 /* BoardGuide.swift */,
+				85EA393B04E214C7036FB09C /* BufferedTrend.swift */,
+				0185D3FC51F9F493087BF5BE /* DemoPlayer.swift */,
+				CF3301501F5A6EB817D33646 /* FirmwareInstall.swift */,
+				B0CB4390247BA675FC790009 /* LabAnalysis.swift */,
+				B67B731EE8BFB331C976073A /* LabCompare.swift */,
+				63FB4338F46F76FBB4AB4CE7 /* LabExport.swift */,
+				329A0970FA2048B08C095FBB /* LabFiles.swift */,
+				3101D8084D11F248CA759B36 /* LabPlayback.swift */,
+				4AB35AB361F3EA821F535F99 /* LabStore.swift */,
+				66E055E1D0947C515A599E19 /* LabViews.swift */,
+				AE72C39FA973CC6310EA883B /* LinkWarning.swift */,
+				9C44448C3192389EA93A4B71 /* Measurement.swift */,
+				9BE16230F9840925910E38A6 /* MechMoteApp.swift */,
+				F9E15A07F8176E7EBC86AB20 /* MonitorLink.swift */,
+				2AD30733CF59AAAEC0A75DA1 /* MonitorSettings.swift */,
+				C39B79D417F9FBC67722A508 /* RealtimeAnalyzer.swift */,
+				F5C6A36416B995817E962EDC /* RecordingSpectrum.swift */,
+				978B33945E9ABD243AE9C837 /* SensorConnectionOptions.swift */,
+				98350B00FA1EEB98042EEEF2 /* SensorScreen.swift */,
+				963FF5EEFCAD23E379F41CE8 /* SensorSecurity.swift */,
+				D52FA9125529C08BD967A130 /* SetupGuide.swift */,
+				52951E76934180CA6A41EFCE /* SpectrumShaders.metal */,
+				763A94C75F582F86603A7DF2 /* SpectrumSurface.swift */,
+				CCB925E39DAC95F4044B9029 /* TrendRaster.swift */,
+				0E81701EC314F14017C83919 /* Resources */,
+			);
+			path = MechMote;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		508E68FCEC6B21B2041FB530 /* MechMote */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D1B12A16517C5B4495C7D4FA /* Build configuration list for PBXNativeTarget "MechMote" */;
+			buildPhases = (
+				1DE8B5619FCE0605B9C03880 /* Build security library */,
+				561D37648B7FDD1A947CC7FA /* Sources */,
+				CA3BC7B5EEDB9009DCE6D40F /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = MechMote;
+			packageProductDependencies = (
+			);
+			productName = MechMote;
+			productReference = 996A672D26559A72AEC2AD24 /* MechMote.app */;
+			productType = "com.apple.product-type.application";
+		};
+		6A99C9DC76897922108B4755 /* MechMoteSecurityTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 35402CEA5F981D206804F4A0 /* Build configuration list for PBXNativeTarget "MechMoteSecurityTests" */;
+			buildPhases = (
+				0730A46CE385B73B54C7E4F7 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				C011409D6B7F2410E8446F69 /* PBXTargetDependency */,
+			);
+			name = MechMoteSecurityTests;
+			packageProductDependencies = (
+			);
+			productName = MechMoteSecurityTests;
+			productReference = 0D0F95BDE74FDC41A51D5CF2 /* MechMoteSecurityTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		ACC270777816EA90D06C51E0 /* MechMoteUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F8A7D8D4A0BB35E606025B67 /* Build configuration list for PBXNativeTarget "MechMoteUITests" */;
+			buildPhases = (
+				801100AEBE37D0DF8E483D4F /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				969DB6D5A81712F7981BB5E5 /* PBXTargetDependency */,
+			);
+			name = MechMoteUITests;
+			packageProductDependencies = (
+			);
+			productName = MechMoteUITests;
+			productReference = 18535EFD70FD16C94F411DC3 /* MechMoteUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		80C06F76F6871221A5FA403A /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					ACC270777816EA90D06C51E0 = {
+						TestTargetID = 508E68FCEC6B21B2041FB530;
+					};
+				};
+			};
+			buildConfigurationList = 251C1B843E56CBC4DD578DCB /* Build configuration list for PBXProject "MechMote" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = BCE14C707D3028DCC91A1A5B;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 7D9940FDA8A04EF560F3E701 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				508E68FCEC6B21B2041FB530 /* MechMote */,
+				6A99C9DC76897922108B4755 /* MechMoteSecurityTests */,
+				ACC270777816EA90D06C51E0 /* MechMoteUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		CA3BC7B5EEDB9009DCE6D40F /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				503ABD0E5CEF164B23F26609 /* Assets.xcassets in Resources */,
+				A569A822D842DDD550896B16 /* DemoFrames.json in Resources */,
+				3797B165B9266F6E65002226 /* FirmwareNotices.txt in Resources */,
+				53C337E6C508F5018B3EAD3E /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		1DE8B5619FCE0605B9C03880 /* Build security library */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Build security library";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"$SRCROOT/../security/build-apple.sh\"";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		0730A46CE385B73B54C7E4F7 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B28F2DBADACD8EFEC63447EF /* SensorCredentialTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		561D37648B7FDD1A947CC7FA /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AC203A68928C5F3EE722FA64 /* AcquisitionMonitor.swift in Sources */,
+				758B4EB93D4B55B0DDFCE73D /* AnalyzerInstrument.swift in Sources */,
+				CC4AD807F5FEEF41EE8A6D91 /* AnalyzerReceiver.swift in Sources */,
+				B893B5DEAD7B35C3BA15215F /* BoardGuide.swift in Sources */,
+				8D472FAC79C55120E4696885 /* BufferedTrend.swift in Sources */,
+				19833C9D3680CA5DDED80FFE /* DemoPlayer.swift in Sources */,
+				00A21BC20BCF4F57890FB9CB /* FirmwareInstall.swift in Sources */,
+				202C8A6B1C69E64E0ECF8349 /* LabAnalysis.swift in Sources */,
+				A87AC2AA2D59B1BA2ABC9DEC /* LabCompare.swift in Sources */,
+				4813947B58F8B56188B67208 /* LabExport.swift in Sources */,
+				996AD9C4A9423C3EA684CCAD /* LabFiles.swift in Sources */,
+				EBBE6B0F70799CC0A1DCEC5E /* LabPlayback.swift in Sources */,
+				F06C6F34ED6DAB6BFC2A55E8 /* LabStore.swift in Sources */,
+				7659711D84BCE20C1B9D3874 /* LabViews.swift in Sources */,
+				44E4F00E9FECD390832BBBC7 /* LinkWarning.swift in Sources */,
+				B1DD95D2924C1CEBB91D327A /* Measurement.swift in Sources */,
+				C8F2C9004CBB6E5499E351BB /* MechMoteApp.swift in Sources */,
+				355903CF0BEA09B774C8372C /* MonitorLink.swift in Sources */,
+				1F40C42D75FB836641F4A172 /* MonitorSettings.swift in Sources */,
+				1A2AA523824934FFCA3BBED6 /* RealtimeAnalyzer.swift in Sources */,
+				15E95B6EADC94A45BC00CEF8 /* RecordingSpectrum.swift in Sources */,
+				ED16AFBB2764DD4CA4D1156C /* SensorConnectionOptions.swift in Sources */,
+				68395CD4C825D4907FDBDD2F /* SensorScreen.swift in Sources */,
+				E9C3668C7CB8FE24D185AADC /* SensorSecurity.swift in Sources */,
+				00945A04BF3AD280CA89FB16 /* SetupGuide.swift in Sources */,
+				CD6575AA581263F7AAD04E4A /* SpectrumShaders.metal in Sources */,
+				9B7D8096892835F15E8EEF80 /* SpectrumSurface.swift in Sources */,
+				6B91080152C02BB9768E6FE9 /* TrendRaster.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		801100AEBE37D0DF8E483D4F /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				67DED49F6DD5836B76793A5D /* ConnectionUITests.swift in Sources */,
+				FC9A89A5CD93DFFB51C5783D /* LibraryUITests.swift in Sources */,
+				68ECF729329FC4EBF9EF73A6 /* RecordingUITests.swift in Sources */,
+				182AB7EE0570AC7EF576CC3B /* Support.swift in Sources */,
+				8C7DD7CD49490CCD59064101 /* WorkspaceUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		969DB6D5A81712F7981BB5E5 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 508E68FCEC6B21B2041FB530 /* MechMote */;
+			targetProxy = D2CB83618CA5C4195D6F5620 /* PBXContainerItemProxy */;
+		};
+		C011409D6B7F2410E8446F69 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 508E68FCEC6B21B2041FB530 /* MechMote */;
+			targetProxy = 5260A0728718013E9F889F85 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		13A53D515782FB4B4B936B9E /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = F2D6AB5B051A24324FDB87A4 /* Signing.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		168572138A57595747D4F9FF /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(MECHMOTE_BUNDLE_ID).SecurityTests";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/MechMote.app/MechMote";
+			};
+			name = Release;
+		};
+		1FC39F6FF3F16E33C8BDB101 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(MECHMOTE_BUNDLE_ID).UITests";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = MechMote;
+			};
+			name = Release;
+		};
+		2F139986F7C5CB44BA4EF3C7 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(MECHMOTE_BUNDLE_ID).SecurityTests";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/MechMote.app/MechMote";
+			};
+			name = Debug;
+		};
+		98B486B6DE396E2ECCF5F7B5 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				OTHER_LDFLAGS = "$(inherited) \"$(BUILT_PRODUCTS_DIR)/security/libmechmote_security.a\"";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(MECHMOTE_BUNDLE_ID)";
+				SDKROOT = iphoneos;
+				SWIFT_OBJC_BRIDGING_HEADER = "$(SRCROOT)/../security/mechmote_security.h";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		C658416B34DBF8B24CC0D133 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				OTHER_LDFLAGS = "$(inherited) \"$(BUILT_PRODUCTS_DIR)/security/libmechmote_security.a\"";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(MECHMOTE_BUNDLE_ID)";
+				SDKROOT = iphoneos;
+				SWIFT_OBJC_BRIDGING_HEADER = "$(SRCROOT)/../security/mechmote_security.h";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		E4E16B021461977BEA232B70 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = F2D6AB5B051A24324FDB87A4 /* Signing.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		F38F1BB62E6B6350E331941B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(MECHMOTE_BUNDLE_ID).UITests";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = MechMote;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		251C1B843E56CBC4DD578DCB /* Build configuration list for PBXProject "MechMote" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E4E16B021461977BEA232B70 /* Debug */,
+				13A53D515782FB4B4B936B9E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		35402CEA5F981D206804F4A0 /* Build configuration list for PBXNativeTarget "MechMoteSecurityTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				2F139986F7C5CB44BA4EF3C7 /* Debug */,
+				168572138A57595747D4F9FF /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		D1B12A16517C5B4495C7D4FA /* Build configuration list for PBXNativeTarget "MechMote" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C658416B34DBF8B24CC0D133 /* Debug */,
+				98B486B6DE396E2ECCF5F7B5 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		F8A7D8D4A0BB35E606025B67 /* Build configuration list for PBXNativeTarget "MechMoteUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F38F1BB62E6B6350E331941B /* Debug */,
+				1FC39F6FF3F16E33C8BDB101 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 80C06F76F6871221A5FA403A /* Project object */;
+}

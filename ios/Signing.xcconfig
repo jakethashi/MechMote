@@ -1,0 +1,3 @@
+MECHMOTE_BUNDLE_ID = org.example.MechMote
+// Local overrides for a developer team and a unique bundle ID on a physical iPhone.
+#include? "Signing.local.xcconfig"

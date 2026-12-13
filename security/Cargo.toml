@@ -1,0 +1,23 @@
+[package]
+name = "mechmote_security"
+version = "1.0.0"
+edition = "2021"
+publish = false
+license = "MIT"
+
+[lib]
+crate-type = ["staticlib"]
+
+[dependencies]
+spake2plus = "=0.1.0"
+chacha20 = { version = "0.10", default-features = false, features = ["rng", "zeroize"] }
+aes-gcm = { version = "0.10", default-features = false, features = ["aes", "zeroize"] }
+pbkdf2 = { version = "0.13", default-features = false, features = ["hmac"] }
+sha2 = { version = "0.11", default-features = false }
+hkdf = { version = "0.13", default-features = false }
+zeroize = { version = "1.9", default-features = false }
+
+[profile.release]
+opt-level = 2
+panic = "abort"
+codegen-units = 1

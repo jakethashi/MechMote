@@ -1,0 +1,13 @@
+experiments/local-runs/
+*.mobileprovision
+*.p12
+*.wav
+*.mml
+mechmote-*.zip
+stream.bin
+*.xcresult/
+ios/Signing.local.xcconfig
+xcuserdata/
+*.p8
+*.pfx
+*.certSigningRequest

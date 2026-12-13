@@ -1,0 +1,179 @@
+#!/usr/bin/env python3
+"""Build/check the security candidate, then optionally update one explicitly selected XIAO."""
+import argparse
+import hashlib
+import json
+import os
+import plistlib
+import re
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+import zipfile
+import zlib
+
+ROOT = Path(__file__).resolve().parents[1]
+FQBN = "Seeeduino:nrf52:xiaonRF52840Sense"
+MARKER = b"MM-PROV-V1" + bytes.fromhex("7289a2ec591b")
+IMAGE = ROOT / "firmware/tests/images/MechMote-Sense-0.3.0-dev4.uf2"
+
+
+def run(*args, capture=False, timeout=600):
+    command = [str(x) for x in args]
+    print("→", command[0], command[1] if len(command)>1 else "", flush=True)
+    return subprocess.run(command, cwd=ROOT, check=True, timeout=timeout,
+                          text=True, stdout=subprocess.PIPE if capture else None).stdout
+
+
+def build(work, refresh):
+    os.environ.setdefault("RUSTUP_TOOLCHAIN","1.91.1")
+    target = Path(os.environ.get("CARGO_TARGET_DIR", work/"cargo")).resolve()
+    os.environ["CARGO_TARGET_DIR"] = str(target)
+    host = next(line.split(": ")[1] for line in run("rustc","-vV",capture=True).splitlines() if line.startswith("host: "))
+    def lib(triple):
+        run("cargo","build","--manifest-path",ROOT/"security/Cargo.toml","--locked","--release","--target",triple)
+        return target/triple/"release/libmechmote_security.a"
+    hostlib = lib(host)
+    cargo_home=Path(os.environ.get("CARGO_HOME",Path.home()/".cargo"))
+    # Rust panic locations and the BSP's assert macros must not expose builder paths.
+    os.environ["CARGO_TARGET_THUMBV7EM_NONE_EABIHF_RUSTFLAGS"] = " ".join(
+        f"--remap-path-prefix={prefix}=/cargo" for prefix in dict.fromkeys([str(cargo_home),str(cargo_home.resolve())]))
+    thumblib = lib("thumbv7em-none-eabihf")
+    # Use the exact source whose package checksum Cargo.lock has authenticated.
+    dependencies=json.loads(run("cargo","metadata","--manifest-path",ROOT/"security/Cargo.toml","--locked","--format-version","1",capture=True))
+    upstream=next(pkg for pkg in dependencies["packages"] if pkg["name"]=="spake2plus")
+    vector_src=work/"spake2plus-vectors"
+    shutil.copytree(Path(upstream["manifest_path"]).parent,vector_src,dirs_exist_ok=True,ignore=shutil.ignore_patterns("target"))
+    shutil.copyfile(ROOT/"security/Cargo.lock",vector_src/"Cargo.lock")
+    def tree(manifest, *args):
+        return run("cargo","tree","--manifest-path",manifest,"-e","normal","--prefix","none",*args,capture=True).splitlines()[1:]
+    if tree(vector_src/"Cargo.toml")!=tree(ROOT/"security/Cargo.toml","--locked","-p","spake2plus"):
+        raise RuntimeError("Reference vectors resolved a different runtime dependency graph")
+    run("cargo","test","--locked","--manifest-path",vector_src/"Cargo.toml","--lib","tests::rfc9383")
+    for test in ("check","security_check","power_check"):
+        run("c++","-std=c++17","-O2","-Isecurity","-Ifirmware/tests",f"firmware/tests/{test}.cpp",
+            *([hostlib] if test=="security_check" else []),"-o",work/test)
+        run(work/test)
+    fw=work/"fw"
+    props=run("arduino-cli","compile","--fqbn",FQBN,"--show-properties","firmware/MechMote",capture=True)
+    bsp=next(line.split("=",1)[1] for line in props.splitlines() if line.startswith("runtime.platform.path="))
+    remap=f"-ffile-prefix-map={bsp}=/seeed-bsp"
+    run("arduino-cli","compile","--fqbn",FQBN,"--build-path",fw,"--build-property",
+        f"compiler.cpp.extra_flags=-I{ROOT}/security {remap}","--build-property",
+        f"compiler.c.extra_flags={remap}","--build-property",
+        f"compiler.libraries.ldflags={thumblib}","firmware/MechMote")
+    with zipfile.ZipFile(fw/"MechMote.ino.zip") as archive:
+        manifest=json.loads(archive.read("manifest.json"))["manifest"]["application"]
+        if manifest["init_packet_data"]["softdevice_req"]!=[0x123]: raise ValueError("Unexpected SoftDevice")
+        binary=archive.read(manifest["bin_file"])
+    if refresh:
+        fresh=work/"template.uf2"
+        run(sys.executable,Path(bsp)/"tools/uf2conv/uf2conv.py","-c","-f","0xada52840","-o",fresh,fw/"MechMote.ino.hex")
+        shutil.copyfile(fresh,IMAGE)
+        installer=ROOT/"ios/MechMote/FirmwareInstall.swift"
+        digest=hashlib.sha256(IMAGE.read_bytes()).hexdigest()
+        updated,n=re.subn(r'static let sha256 = "[a-f0-9]{64}"',f'static let sha256 = "{digest}"',installer.read_text())
+        if n!=1: raise RuntimeError("Cannot pin development template")
+        installer.write_text(updated)
+    wire=IMAGE.read_bytes()
+    bundled=b"".join(wire[i+32:i+288] for i in range(0,len(wire),512))
+    # uf2conv zero-pads only the last page. Never flash a build different from the one tested by the installer.
+    if bundled[:len(binary)]!=binary or len(bundled)-len(binary) not in range(256) or any(bundled[len(binary):]):
+        raise RuntimeError("Bundled development template and the rebuilt DFU application differ")
+    shutil.copyfile(IMAGE,work/IMAGE.name)
+    run("swiftc","-O","-import-objc-header","security/mechmote_security.h",
+        "ios/MechMote/FirmwareInstall.swift","ios/MechMote/SensorSecurity.swift",
+        "ios/tests/FirmwareInstallCheck.swift",hostlib,"-o",work/"installer")
+    run(work/"installer")
+    info=work/"central-info.plist"
+    info.write_bytes(plistlib.dumps({"CFBundleIdentifier":"org.example.MechMote.SecurityBenchCentral",
+                                    "NSBluetoothAlwaysUsageDescription":"Connect to your MechMote sensor for local verification."}))
+    swift=["swiftc","-O","-import-objc-header","security/mechmote_security.h","ios/MechMote/SensorSecurity.swift"]
+    run(*swift,"tools/security-central.swift",hostlib,"-Xlinker","-sectcreate","-Xlinker","__TEXT",
+        "-Xlinker","__info_plist","-Xlinker",info,"-o",work/"central")
+    run(*swift,"ios/MechMote/FirmwareInstall.swift","tools/security-enroll.swift",hostlib,"-o",work/"enroll")
+    if binary.count(MARKER)!=1: raise RuntimeError("Ambiguous provisioning page")
+    offset=binary.index(MARKER)
+    crc=zlib.crc32(binary[:offset]) ^ zlib.crc32(binary[offset+150:])
+    run("xcodebuild","-project","ios/MechMote.xcodeproj","-scheme","MechMote","-configuration","Debug",
+        "-destination","generic/platform=iOS","-derivedDataPath",work/"ios","CODE_SIGNING_ALLOWED=NO","-quiet","build")
+    print(f"OFFLINE PASS. UF2 SHA-256 {hashlib.sha256(wire).hexdigest()}, public code CRC {crc:08x}",flush=True)
+    return crc
+
+
+def upload(work, expected_crc, port, serial_id, enroll):
+    import serial
+    from serial.tools.list_ports import comports
+    def target():
+        boards=[p for p in comports() if p.vid==0x2886 and p.pid in (0x8045,0x0045)]
+        if len(boards)==1 and boards[0].serial_number==serial_id:
+            return boards[0]
+        return None
+    def version(path):
+        with serial.Serial(path,115200,timeout=.25,write_timeout=.25) as tty:
+            tty.reset_input_buffer()
+            tty.write(b"V")
+            line=tty.readline(96).decode("ascii",errors="replace").strip().split(",")
+            if len(line)==6 and line[:2]==["MMSEC","1"]:
+                return int(line[3],16),int(line[4],16),line[5],line[2]
+        return None
+    board=target()
+    if not board or board.device!=port: raise RuntimeError("USB identity or port does not match exactly one XIAO Sense")
+    before=version(port)
+    if before and before[0]==expected_crc and before[3]=="0.3.0-dev4" and before[2]=="1":
+        print("Same running build; skipped DFU.");return
+    if not enroll and (not before or before[2]!="1"):
+        raise RuntimeError("Unenrolled or old firmware. Use the iPhone installer or --enroll for a local PIN prompt.")
+    if enroll and before and before[2]=="1":
+        raise RuntimeError("Sensor already enrolled. Use an ordinary update.")
+    with tempfile.TemporaryDirectory(prefix="mm-usb-") as private:
+        stage=Path(private)
+        image_dir=work/"fw"
+        if enroll:
+            personalized=stage/"candidate.uf2"
+            run(work/"enroll",IMAGE,personalized)
+            wire=personalized.read_bytes()
+            payload=b"".join(wire[i+32:i+288] for i in range(0,len(wire),512))
+            with zipfile.ZipFile(image_dir/"MechMote.ino.zip") as original:
+                length=original.getinfo("MechMote.ino.bin").file_size
+            application=stage/"MechMote.ino.bin"
+            application.write_bytes(payload[:length])
+            props=run("arduino-cli","compile","--fqbn",FQBN,"--show-properties","firmware/MechMote",capture=True)
+            packer=next(line.split("=",1)[1] for line in props.splitlines() if line.startswith("tools.nrfutil.cmd="))
+            run(packer,"dfu","genpkg","--dev-type","0x0052","--sd-req","0x0123","--application",application,stage/"MechMote.ino.zip")
+            image_dir=stage
+        if not (board:=target()) or board.device!=port: raise RuntimeError("Cable target changed before DFU")
+        run("arduino-cli","upload","--fqbn",FQBN,"--port",port,"--input-dir",image_dir,"firmware/MechMote",timeout=120)
+    deadline=time.monotonic()+25
+    while time.monotonic()<deadline:
+        board=target()
+        if board and board.pid==0x8045:
+            try: after=version(board.device)
+            except (OSError,serial.SerialException): after=None
+            if after and after[0]==expected_crc and (not before or after[1]!=before[1]) and after[2]=="1" and after[3]=="0.3.0-dev4":
+                print(f"Verified running firmware and new boot ID {after[1]:08x}");return
+        time.sleep(.25)
+    raise RuntimeError("DFU exited, but the expected running application was not verified")
+
+
+if __name__=="__main__":
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--work-dir",type=Path)
+    parser.add_argument("--refresh-template",action="store_true",help="regenerate and pin the internal debug UF2 after a firmware change")
+    parser.add_argument("--upload-port")
+    parser.add_argument("--serial-id")
+    parser.add_argument("--enroll",action="store_true",help="choose and confirm a PIN locally before the first development upload")
+    args=parser.parse_args()
+    if bool(args.serial_id)!=bool(args.upload_port): parser.error("--upload-port and --serial-id must be supplied together")
+    if args.enroll and not args.upload_port: parser.error("--enroll requires an explicit USB target")
+    if args.refresh_template and args.upload_port: parser.error("Verify the pinned template in a separate run before uploading")
+    work=(args.work_dir or Path(tempfile.mkdtemp(prefix="mechmote-security-"))).resolve()
+    work.mkdir(parents=True,exist_ok=True)
+    try:
+        crc=build(work,args.refresh_template)
+        if args.upload_port: upload(work,crc,args.upload_port,args.serial_id,args.enroll)
+    except (OSError,RuntimeError,ValueError,subprocess.SubprocessError) as err:
+        sys.exit(f"STOP: {err}")
